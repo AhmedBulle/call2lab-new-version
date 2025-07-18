@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Phone, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import callLogo from "@/assets/call.png"; // ✅ Make sure this path is correct and image exists
 
 const Header = () => {
@@ -33,36 +34,42 @@ const Header = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <button 
-              onClick={() => scrollToSection('services')}
+            <Link 
+              to="/services"
               className="text-foreground hover:text-primary transition-colors"
             >
               Services
-            </button>
-            <button 
-              onClick={() => scrollToSection('how-it-works')}
+            </Link>
+            <Link 
+              to="/about"
               className="text-foreground hover:text-primary transition-colors"
             >
-              How It Works
-            </button>
-            <button 
-              onClick={() => scrollToSection('contact')}
+              About
+            </Link>
+            <Link 
+              to="/results"
+              className="text-foreground hover:text-primary transition-colors"
+            >
+              Results
+            </Link>
+            <Link 
+              to="/contact"
               className="text-foreground hover:text-primary transition-colors"
             >
               Contact
-            </button>
+            </Link>
             <div className="flex items-center space-x-3">
               <a href="tel:01121487337" className="flex items-center space-x-2 text-primary font-semibold">
                 <Phone className="h-4 w-4" />
                 <span>011 2148 737</span>
               </a>
-              <Button 
-                variant="medical" 
-                size="sm"
-                onClick={() => scrollToSection('booking')}
-              >
-                Book Test
-              </Button>
+            <Button 
+              variant="medical" 
+              size="sm"
+              asChild
+            >
+              <Link to="/booking">Book Test</Link>
+            </Button>
             </div>
           </div>
 
@@ -82,24 +89,34 @@ const Header = () => {
         {isMenuOpen && (
           <div className="md:hidden mt-4 pb-4 border-t border-border">
             <div className="flex flex-col space-y-4 pt-4">
-              <button 
-                onClick={() => scrollToSection('services')}
+              <Link 
+                to="/services"
                 className="text-left text-foreground hover:text-primary transition-colors"
+                onClick={() => setIsMenuOpen(false)}
               >
                 Services
-              </button>
-              <button 
-                onClick={() => scrollToSection('how-it-works')}
+              </Link>
+              <Link 
+                to="/about"
                 className="text-left text-foreground hover:text-primary transition-colors"
+                onClick={() => setIsMenuOpen(false)}
               >
-                How It Works
-              </button>
-              <button 
-                onClick={() => scrollToSection('contact')}
+                About
+              </Link>
+              <Link 
+                to="/results"
                 className="text-left text-foreground hover:text-primary transition-colors"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Results
+              </Link>
+              <Link 
+                to="/contact"
+                className="text-left text-foreground hover:text-primary transition-colors"
+                onClick={() => setIsMenuOpen(false)}
               >
                 Contact
-              </button>
+              </Link>
               <div className="flex flex-col space-y-3 pt-2">
                 <a href="tel:01121487337" className="flex items-center space-x-2 text-primary font-semibold">
                   <Phone className="h-4 w-4" />
@@ -108,10 +125,10 @@ const Header = () => {
                 <Button 
                   variant="medical" 
                   size="sm"
-                  onClick={() => scrollToSection('booking')}
                   className="w-fit"
+                  asChild
                 >
-                  Book Test
+                  <Link to="/booking" onClick={() => setIsMenuOpen(false)}>Book Test</Link>
                 </Button>
               </div>
             </div>

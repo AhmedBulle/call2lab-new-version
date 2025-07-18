@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Phone, Menu, X, Stethoscope } from "lucide-react";
+import { Phone, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import callLogo from "@/assets/call.png"; // ✅ Make sure this path is correct and image exists
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -19,9 +20,11 @@ const Header = () => {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <div className="flex items-center space-x-2">
-            <div className="bg-gradient-primary p-2 rounded-lg">
-              <Stethoscope className="h-6 w-6 text-white" />
-            </div>
+            <img
+              src={callLogo}
+              alt="Call2Lab Logo"
+              className="w-10 h-10 rounded-lg object-cover"
+            />
             <div>
               <h1 className="text-xl font-bold text-foreground">Call2Lab</h1>
               <p className="text-xs text-muted-foreground">Mobile Lab Testing</p>

@@ -28,7 +28,7 @@ const HeroSection = () => {
           {/* Main Headline */}
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 animate-fade-in">
             Convenient. Reliable.
-            <span className="block text-primary-glow">Delivered to You.</span>
+            <span className="block text-white">Delivered to You.</span>
           </h1>
 
           {/* Subtitle */}

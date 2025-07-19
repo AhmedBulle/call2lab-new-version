@@ -24,7 +24,7 @@ const Header = () => {
             <img
               src={callLogo}
               alt="Call2Lab Logo"
-              className="w-10 h-10 rounded-lg object-cover"
+              className="h-10 w-auto"
             />
             <div>
               <h1 className="text-xl font-bold text-foreground">Call2Lab</h1>
@@ -61,7 +61,7 @@ const Header = () => {
             <div className="flex items-center space-x-3">
               <a href="tel:01121487337" className="flex items-center space-x-2 text-primary font-semibold">
                 <Phone className="h-4 w-4" />
-                <span>+252 610 410 846</span>
+                <span> +252 610 410 846 </span>
               </a>
             <Button 
               variant="medical" 

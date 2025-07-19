@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Phone, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import callLogo from "@/assets/call.png"; // ✅ Make sure this path is correct and image exists
+const callLogo = "/images/call.png";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -61,7 +61,7 @@ const Header = () => {
             <div className="flex items-center space-x-3">
               <a href="tel:01121487337" className="flex items-center space-x-2 text-primary font-semibold">
                 <Phone className="h-4 w-4" />
-                <span>011 2148 737</span>
+                <span>+252 610 410 846</span>
               </a>
             <Button 
               variant="medical" 

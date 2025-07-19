@@ -75,7 +75,7 @@ const HeroSection = () => {
           {/* Contact Info */}
           <div className="mt-8 opacity-80 animate-fade-in">
             <p className="text-lg">
-              Call us: <a href="tel:01121487337" className="font-semibold hover:text-primary-glow transition-colors">011 2148 737</a>
+              Call us: <a href="tel:01121487337" className="font-semibold hover:text-primary-glow transition-colors">+252 610 410 846</a>
             </p>
             <p className="text-sm mt-2">Available 24/7 for emergency testing</p>
           </div>

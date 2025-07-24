@@ -27,7 +27,7 @@ const Header = () => {
               className="h-10 w-auto"
             />
             <div>
-              <h1 className="text-xl font-bold text-foreground">Call2Lab</h1>
+              <h1 className="text-xl font-bold text-primary">Call2Lab</h1>
               <p className="text-xs text-muted-foreground">Mobile Lab Testing</p>
             </div>
           </div>

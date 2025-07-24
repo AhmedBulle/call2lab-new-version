@@ -20,7 +20,7 @@ const Index = () => {
       {/* Footer */}
       <footer className="bg-primary text-white py-8">
         <div className="container mx-auto px-6 text-center">
-          <p className="text-lg font-semibold mb-2">Call2Lab - Convenient. Reliable. Delivered to You.</p>
+          <p className="text-lg font-semibold mb-2 text-primary-foreground">Call2Lab - Convenient. Reliable. Delivered to You.</p>
           <p className="text-sm opacity-80">© 2024 Call2Lab. All rights reserved.</p>
         </div>
       </footer>

@@ -4,6 +4,9 @@ import { Button } from "@/components/ui/button";
 import labTestsImage from "@/assets/lab-tests.jpg";
 import imagingServicesImage from "@/assets/imaging-services.jpg";
 import referralServicesImage from "@/assets/referral-services.jpg";
+import labBackgroundImage from "@/assets/lab-background.jpg";
+import hospitalBackgroundImage from "@/assets/hospital-background.jpg";
+import imagingBackgroundImage from "@/assets/imaging-background.jpg";
 
 const ModernServicesTemplate = () => {
   const labTests = [
@@ -63,7 +66,11 @@ const ModernServicesTemplate = () => {
     <div className="min-h-screen bg-gradient-to-br from-background via-secondary/10 to-background">
       {/* Hero Section */}
       <section className="py-24 bg-gradient-primary relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-transparent"></div>
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${hospitalBackgroundImage})` }}
+        ></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/80 via-primary/60 to-primary/40"></div>
         <div className="container mx-auto px-6 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
@@ -86,7 +93,11 @@ const ModernServicesTemplate = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 bg-white/50 backdrop-blur-sm">
+      <section className="py-16 bg-white/50 backdrop-blur-sm relative overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-10"
+          style={{ backgroundImage: `url(${labBackgroundImage})` }}
+        ></div>
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div className="text-center">
@@ -110,10 +121,20 @@ const ModernServicesTemplate = () => {
       </section>
 
       {/* Services Section */}
-      <section className="py-20">
-        <div className="container mx-auto px-6">
+      <section className="py-20 relative">
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-5"
+          style={{ backgroundImage: `url(${imagingBackgroundImage})` }}
+        ></div>
+        <div className="container mx-auto px-6 relative z-10">
           {/* Lab Services */}
-          <div className="mb-20">
+          <div className="mb-20 relative">
+            <div 
+              className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-15 rounded-3xl"
+              style={{ backgroundImage: `url(${labBackgroundImage})` }}
+            ></div>
+            <div className="absolute inset-0 bg-gradient-to-br from-background/90 via-background/80 to-background/70 rounded-3xl"></div>
+            <div className="relative z-10 p-8">
             <div className="text-center mb-12">
               <h2 className="text-4xl font-bold text-foreground mb-4">Laboratory Testing Services</h2>
               <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
@@ -164,16 +185,23 @@ const ModernServicesTemplate = () => {
               </div>
             </div>
             
-            <div className="text-center">
-              <Button variant="medical" size="lg" onClick={scrollToBooking}>
-                Book Lab Test
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
+              <div className="text-center">
+                <Button variant="medical" size="lg" onClick={scrollToBooking}>
+                  Book Lab Test
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </div>
             </div>
           </div>
 
           {/* Imaging Services */}
-          <div className="mb-20">
+          <div className="mb-20 relative">
+            <div 
+              className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-15 rounded-3xl"
+              style={{ backgroundImage: `url(${imagingBackgroundImage})` }}
+            ></div>
+            <div className="absolute inset-0 bg-gradient-to-bl from-background/90 via-background/80 to-background/70 rounded-3xl"></div>
+            <div className="relative z-10 p-8">
             <div className="text-center mb-12">
               <h2 className="text-4xl font-bold text-foreground mb-4">Advanced Imaging Services</h2>
               <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
@@ -224,16 +252,23 @@ const ModernServicesTemplate = () => {
               </div>
             </div>
             
-            <div className="text-center">
-              <Button variant="medical" size="lg" onClick={scrollToBooking}>
-                Book Imaging Service
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
+              <div className="text-center">
+                <Button variant="medical" size="lg" onClick={scrollToBooking}>
+                  Book Imaging Service
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </div>
             </div>
           </div>
 
           {/* Referral Services */}
-          <div className="mb-20">
+          <div className="mb-20 relative">
+            <div 
+              className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-15 rounded-3xl"
+              style={{ backgroundImage: `url(${hospitalBackgroundImage})` }}
+            ></div>
+            <div className="absolute inset-0 bg-gradient-to-tr from-background/90 via-background/80 to-background/70 rounded-3xl"></div>
+            <div className="relative z-10 p-8">
             <div className="text-center mb-12">
               <h2 className="text-4xl font-bold text-foreground mb-4">Global Referral Network</h2>
               <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
@@ -282,11 +317,12 @@ const ModernServicesTemplate = () => {
               </div>
             </div>
             
-            <div className="text-center">
-              <Button variant="medical" size="lg" onClick={scrollToBooking}>
-                Get Referral Consultation
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
+              <div className="text-center">
+                <Button variant="medical" size="lg" onClick={scrollToBooking}>
+                  Get Referral Consultation
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </div>
             </div>
           </div>
         </div>
@@ -294,7 +330,11 @@ const ModernServicesTemplate = () => {
 
       {/* CTA Section */}
       <section className="py-20 bg-gradient-primary relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/30 to-transparent"></div>
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${hospitalBackgroundImage})` }}
+        ></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/70 via-primary/60 to-primary/50"></div>
         <div className="container mx-auto px-6 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">

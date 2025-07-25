@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 
 const BookingSection = () => {
   const { toast } = useToast();
@@ -46,7 +47,7 @@ const BookingSection = () => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!formData.name || !formData.phone || !formData.address || selectedTests.length === 0) {
@@ -58,23 +59,52 @@ const BookingSection = () => {
       return;
     }
 
-    // In a real app, this would send data to a backend
-    toast({
-      title: "Booking Request Submitted!",
-      description: "We'll contact you within 30 minutes to confirm your appointment.",
-    });
+    try {
+      const { data, error } = await supabase
+        .from('appointments')
+        .insert([
+          {
+            name: formData.name,
+            phone: formData.phone,
+            email: formData.email || null,
+            address: formData.address,
+            selected_tests: selectedTests,
+            preferred_date: formData.preferredDate || null,
+            preferred_time: formData.preferredTime || null,
+            notes: formData.notes || null,
+            status: 'pending',
+            created_at: new Date().toISOString()
+          }
+        ]);
 
-    // Reset form
-    setFormData({
-      name: "",
-      phone: "",
-      email: "",
-      address: "",
-      preferredDate: "",
-      preferredTime: "",
-      notes: ""
-    });
-    setSelectedTests([]);
+      if (error) {
+        throw error;
+      }
+
+      toast({
+        title: "Booking Request Submitted!",
+        description: "We'll contact you within 30 minutes to confirm your appointment.",
+      });
+
+      // Reset form
+      setFormData({
+        name: "",
+        phone: "",
+        email: "",
+        address: "",
+        preferredDate: "",
+        preferredTime: "",
+        notes: ""
+      });
+      setSelectedTests([]);
+    } catch (error) {
+      console.error('Error submitting booking:', error);
+      toast({
+        title: "Booking Failed",
+        description: "There was an error submitting your booking. Please try again.",
+        variant: "destructive"
+      });
+    }
   };
 
   return (

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Phone, Menu, X } from "lucide-react";
+import { Phone, Menu, X, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 const callLogo = "/images/logo.png";
@@ -57,6 +57,13 @@ const Header = () => {
               className="text-foreground hover:text-primary transition-colors"
             >
               Contact
+            </Link>
+            <Link 
+              to="/cart"
+              className="text-foreground hover:text-primary transition-colors flex items-center space-x-1"
+            >
+              <ShoppingCart className="h-4 w-4" />
+              <span>Cart</span>
             </Link>
             <div className="flex items-center space-x-3">
               <a href="tel:01121487337" className="flex items-center space-x-2 text-primary font-semibold">
@@ -116,6 +123,14 @@ const Header = () => {
                 onClick={() => setIsMenuOpen(false)}
               >
                 Contact
+              </Link>
+              <Link 
+                to="/cart"
+                className="text-left text-foreground hover:text-primary transition-colors flex items-center space-x-2"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <ShoppingCart className="h-4 w-4" />
+                <span>Cart</span>
               </Link>
               <div className="flex flex-col space-y-3 pt-2">
                 <a href="tel:01121487337" className="flex items-center space-x-2 text-primary font-semibold">

@@ -66,14 +66,12 @@ const BookingSection = () => {
           {
             name: formData.name,
             phone: formData.phone,
-            email: formData.email || null,
+            email: formData.email || '',
             address: formData.address,
             selected_tests: selectedTests,
-            preferred_date: formData.preferredDate || null,
-            preferred_time: formData.preferredTime || null,
-            notes: formData.notes || null,
-            status: 'pending',
-            created_at: new Date().toISOString()
+            preferred_date: formData.preferredDate || new Date().toISOString().split('T')[0],
+            preferred_time: formData.preferredTime || '09:00 AM',
+            notes: formData.notes || null
           }
         ]);
 

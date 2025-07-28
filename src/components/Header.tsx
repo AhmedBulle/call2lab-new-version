@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Phone, Menu, X, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-const callLogo = "/images/logo.png";
+const callLogo = "/lovable-uploads/59a4a6d0-22ab-4743-8420-bb135bddd249.png";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -20,17 +20,13 @@ const Header = () => {
       <nav className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <div className="flex items-center space-x-2">
+          <Link to="/" className="flex items-center">
             <img
               src={callLogo}
               alt="Call2Lab Logo"
-              className="h-10 w-auto"
+              className="h-12 w-auto"
             />
-            <div>
-              <h1 className="text-xl font-bold text-primary">Call2Lab</h1>
-              <p className="text-xs text-muted-foreground">Mobile Lab Testing</p>
-            </div>
-          </div>
+          </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">

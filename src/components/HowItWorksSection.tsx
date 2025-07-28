@@ -33,8 +33,31 @@ const HowItWorksSection = () => {
   ];
 
   return (
-    <section id="how-it-works" className="py-20 bg-secondary/30">
-      <div className="container mx-auto px-6">
+    <section id="how-it-works" className="relative py-20 overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0">
+        <img 
+          src={hospitalBackground} 
+          alt="Medical background"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-white/95 via-white/90 to-primary/20"></div>
+      </div>
+
+      {/* Animated Background Elements */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute top-20 left-10 text-6xl font-bold text-primary animate-pulse transform rotate-12">
+          MEDICAL
+        </div>
+        <div className="absolute bottom-20 right-20 text-4xl font-bold text-primary animate-pulse transform -rotate-12 delay-1000">
+          TESTING
+        </div>
+        <div className="absolute top-1/2 left-1/4 text-5xl font-bold text-primary animate-pulse transform rotate-6 delay-500">
+          LAB
+        </div>
+      </div>
+
+      <div className="relative z-10 container mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
             How It Works

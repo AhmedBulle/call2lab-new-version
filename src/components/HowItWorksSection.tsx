@@ -41,7 +41,7 @@ const HowItWorksSection = () => {
           alt="Medical background"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-white/95 via-white/90 to-primary/20"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-white/60 via-white/40 to-primary/10"></div>
       </div>
 
       {/* Animated Background Elements */}
@@ -59,10 +59,10 @@ const HowItWorksSection = () => {
 
       <div className="relative z-10 container mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 drop-shadow-md">
             How It Works
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto drop-shadow-sm">
             Getting your medical tests done has never been easier. Follow these simple steps.
           </p>
         </div>

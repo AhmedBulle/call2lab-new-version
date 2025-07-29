@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Phone, Menu, X, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-const callLogo = "/lovable-uploads/59a4a6d0-22ab-4743-8420-bb135bddd249.png";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -20,12 +19,20 @@ const Header = () => {
       <nav className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center">
-            <img
-              src={callLogo}
-              alt="Call2Lab Logo"
-              className="h-16 w-auto"
-            />
+          <Link to="/" className="relative flex items-center group">
+            <div className="relative">
+              {/* Background animated text */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center opacity-20 group-hover:opacity-30 transition-opacity duration-300">
+                <span className="text-xs font-bold text-primary animate-pulse">CALL2LAB</span>
+                <span className="text-[8px] font-medium text-muted-foreground animate-fade-in">PRIORITIZE YOUR HEALTH</span>
+              </div>
+              {/* Main logo */}
+              <img
+                src="/images/logo.png"
+                alt="Call2Lab Logo"
+                className="h-16 w-auto relative z-10 hover-scale transition-transform duration-300"
+              />
+            </div>
           </Link>
 
           {/* Desktop Navigation */}

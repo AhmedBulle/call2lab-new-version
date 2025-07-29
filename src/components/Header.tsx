@@ -19,19 +19,17 @@ const Header = () => {
       <nav className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="relative flex items-center group">
-            <div className="relative">
-              {/* Background animated text */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center opacity-20 group-hover:opacity-30 transition-opacity duration-300">
-                <span className="text-xs font-bold text-primary animate-pulse">CALL2LAB</span>
-                <span className="text-[8px] font-medium text-muted-foreground animate-fade-in">PRIORITIZE YOUR HEALTH</span>
-              </div>
-              {/* Main logo */}
-              <img
-                src="/images/logo.png"
-                alt="Call2Lab Logo"
-                className="h-16 w-auto relative z-10 hover-scale transition-transform duration-300"
-              />
+          <Link to="/" className="flex flex-col items-center group">
+            {/* Main logo */}
+            <img
+              src="/images/logo.png"
+              alt="Call2Lab Logo"
+              className="h-12 w-auto hover-scale transition-transform duration-300 mb-1"
+            />
+            {/* Text below logo */}
+            <div className="flex flex-col items-center">
+              <span className="text-sm font-bold text-primary animate-pulse">CALL2LAB</span>
+              <span className="text-[10px] font-medium text-muted-foreground animate-fade-in">PRIORITIZE YOUR HEALTH</span>
             </div>
           </Link>
 

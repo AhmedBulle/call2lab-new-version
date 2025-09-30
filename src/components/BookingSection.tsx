@@ -1,297 +1,142 @@
-import { useState } from "react";
-import { Calendar, Clock, MapPin, Phone, User, FileText, Plus, X } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useToast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
+import { ArrowRight, CheckCircle, Phone } from "lucide-react";
+import medicalTesting from "@/assets/medical-testing.jpg";
+import diagnosticImaging from "@/assets/diagnostic-imaging.jpg";
 
 const BookingSection = () => {
-  const { toast } = useToast();
-  const [selectedTests, setSelectedTests] = useState<string[]>([]);
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    address: "",
-    preferredDate: "",
-    preferredTime: "",
-    notes: ""
-  });
+  const sections = [
 
-  const availableTests = [
-    "Blood Test", "Liver Test", "Cardiac Test", "Thyroid Test", "Tumor Marker",
-    "Fertility Test", "Bone Profile", "Vitamin Test", "CT Scan", "MRI Scan",
-    "Ultrasound Scan", "ECG & Echo", "Gastroscopy", "Colonoscopy"
-  ];
-
-  const timeSlots = [
-    "08:00 AM", "09:00 AM", "10:00 AM", "11:00 AM", "12:00 PM",
-    "01:00 PM", "02:00 PM", "03:00 PM", "04:00 PM", "05:00 PM"
-  ];
-
-  const addTest = (test: string) => {
-    if (!selectedTests.includes(test)) {
-      setSelectedTests([...selectedTests, test]);
-    }
-  };
-
-  const removeTest = (test: string) => {
-    setSelectedTests(selectedTests.filter(t => t !== test));
-  };
-
-  const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+     {
+      title: "Comprehensive Laboratory Testing",
+      subtitle: "Advanced Diagnostics",
+      description: "Our state-of-the-art laboratory facilities provide comprehensive testing services with rapid turnaround times. From routine blood work to specialized molecular diagnostics, we ensure accurate results you can trust.",
+      features: [
+        "Same-day results for most tests",
+        "CLIA-certified laboratory",
+        "Advanced molecular diagnostics",
+        "Comprehensive health panels"
+      ],
+      image: medicalTesting,
+      imagePosition: "right"
+    },
     
-    if (!formData.name || !formData.phone || !formData.address || selectedTests.length === 0) {
-      toast({
-        title: "Please fill in all required fields",
-        description: "Name, phone, address, and at least one test are required.",
-        variant: "destructive"
-      });
-      return;
-    }
-
-    try {
-      const { data, error } = await supabase
-        .from('appointments')
-        .insert([
-          {
-            name: formData.name,
-            phone: formData.phone,
-            email: formData.email || '',
-            address: formData.address,
-            selected_tests: selectedTests,
-            preferred_date: formData.preferredDate || new Date().toISOString().split('T')[0],
-            preferred_time: formData.preferredTime || '09:00 AM',
-            notes: formData.notes || null
-          }
-        ]);
-
-      if (error) {
-        throw error;
-      }
-
-      toast({
-        title: "Booking Request Submitted!",
-        description: "We'll contact you within 30 minutes to confirm your appointment.",
-      });
-
-      // Reset form
-      setFormData({
-        name: "",
-        phone: "",
-        email: "",
-        address: "",
-        preferredDate: "",
-        preferredTime: "",
-        notes: ""
-      });
-      setSelectedTests([]);
-    } catch (error) {
-      console.error('Error submitting booking:', error);
-      toast({
-        title: "Booking Failed",
-        description: "There was an error submitting your booking. Please try again.",
-        variant: "destructive"
-      });
-    }
-  };
+       {
+      title: "Advanced Diagnostic Imaging", 
+      subtitle: "Precision Technology",
+      description: "Experience cutting-edge imaging technology with our advanced diagnostic equipment. Our expert radiologists provide detailed analysis and interpretation for accurate diagnosis and treatment planning.",
+      features: [
+        "High-resolution imaging systems",
+        "Expert radiologist interpretation",
+        "Digital reporting and storage",
+        "Immediate preliminary results"
+      ],
+      image: diagnosticImaging,
+      imagePosition: "left"
+    },
+    {
+      title: "Seamless Online Booking",
+      subtitle: "Quick & Easy",
+      description:
+        "Schedule your medical tests or appointments online in just a few clicks. Our system is designed to make the process fast, convenient, and stress-free for patients.",
+      features: [
+        "Simple 3-step booking process",
+        "Instant confirmation",
+        "Email & SMS reminders",
+        "24/7 availability",
+      ],
+      image: medicalTesting, // ✅ fixed
+      imagePosition: "right",
+    },
+    {
+      title: "Personalized Consultation",
+      subtitle: "Patient-Centered Care",
+      description:
+        "Book a consultation with our healthcare professionals who will guide you through test preparation, results interpretation, and personalized health advice.",
+      features: [
+        "Dedicated healthcare specialists",
+        "Video & in-person consultations",
+        "Detailed explanations of results",
+        "Follow-up recommendations",
+      ],
+      image: diagnosticImaging, // ✅ fixed
+      imagePosition: "left",
+    },
+  ];
 
   return (
     <section id="booking" className="py-20 bg-background">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Book Your Appointment
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Schedule your home lab test collection in just a few minutes
-          </p>
-        </div>
-
-        <div className="max-w-4xl mx-auto">
-          <Card className="shadow-card border-none bg-white">
-            <CardHeader className="text-center">
-              <CardTitle className="text-2xl text-primary">Appointment Booking</CardTitle>
-              <CardDescription>Fill in your details and we'll arrange everything for you</CardDescription>
-            </CardHeader>
-            <CardContent className="p-8">
-              <form onSubmit={handleSubmit} className="space-y-8">
-                {/* Personal Information */}
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <Label htmlFor="name" className="flex items-center space-x-2">
-                      <User className="h-4 w-4" />
-                      <span>Full Name *</span>
-                    </Label>
-                    <Input
-                      id="name"
-                      value={formData.name}
-                      onChange={(e) => handleInputChange('name', e.target.value)}
-                      placeholder="Enter your full name"
-                      required
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="phone" className="flex items-center space-x-2">
-                      <Phone className="h-4 w-4" />
-                      <span>Phone Number *</span>
-                    </Label>
-                    <Input
-                      id="phone"
-                      type="tel"
-                      value={formData.phone}
-                      onChange={(e) => handleInputChange('phone', e.target.value)}
-                      placeholder="Enter your phone number"
-                      required
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="email">Email Address</Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={(e) => handleInputChange('email', e.target.value)}
-                      placeholder="Enter your email (optional)"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="address" className="flex items-center space-x-2">
-                      <MapPin className="h-4 w-4" />
-                      <span>Collection Address *</span>
-                    </Label>
-                    <Input
-                      id="address"
-                      value={formData.address}
-                      onChange={(e) => handleInputChange('address', e.target.value)}
-                      placeholder="Home or office address"
-                      required
-                    />
-                  </div>
-                </div>
-
-                {/* Test Selection */}
-                <div className="space-y-4">
-                  <Label className="flex items-center space-x-2">
-                    <FileText className="h-4 w-4" />
-                    <span>Select Tests *</span>
-                  </Label>
-                  
-                  <Select onValueChange={addTest}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Choose tests you need" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {availableTests
-                        .filter(test => !selectedTests.includes(test))
-                        .map(test => (
-                        <SelectItem key={test} value={test}>{test}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-
-                  {/* Selected Tests */}
-                  {selectedTests.length > 0 && (
-                    <div className="space-y-2">
-                      <p className="text-sm font-medium">Selected Tests:</p>
-                      <div className="flex flex-wrap gap-2">
-                        {selectedTests.map(test => (
-                          <div key={test} className="bg-primary/10 text-primary px-3 py-1 rounded-full text-sm flex items-center space-x-2">
-                            <span>{test}</span>
-                            <button
-                              type="button"
-                              onClick={() => removeTest(test)}
-                              className="hover:bg-primary/20 rounded-full p-1"
-                            >
-                              <X className="h-3 w-3" />
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Schedule */}
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <Label htmlFor="date" className="flex items-center space-x-2">
-                      <Calendar className="h-4 w-4" />
-                      <span>Preferred Date</span>
-                    </Label>
-                    <Input
-                      id="date"
-                      type="date"
-                      value={formData.preferredDate}
-                      onChange={(e) => handleInputChange('preferredDate', e.target.value)}
-                      min={new Date().toISOString().split('T')[0]}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="time" className="flex items-center space-x-2">
-                      <Clock className="h-4 w-4" />
-                      <span>Preferred Time</span>
-                    </Label>
-                    <Select onValueChange={(value) => handleInputChange('preferredTime', value)}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select time slot" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {timeSlots.map(time => (
-                          <SelectItem key={time} value={time}>{time}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                </div>
-
-                {/* Additional Notes */}
-                <div className="space-y-2">
-                  <Label htmlFor="notes">Additional Notes</Label>
-                  <Textarea
-                    id="notes"
-                    value={formData.notes}
-                    onChange={(e) => handleInputChange('notes', e.target.value)}
-                    placeholder="Any special instructions or medical conditions we should know about"
-                    className="min-h-[100px]"
-                  />
-                </div>
-
-                {/* Submit Button */}
-                <div className="flex flex-col items-center space-y-4">
-                  <Button type="submit" variant="medical" size="lg" className="w-full md:w-auto">
-                    Book Appointment
-                  </Button>
-                  <p className="text-sm text-muted-foreground text-center">
-                    * Required fields. We'll call you within 30 minutes to confirm your appointment.
+      <div className="container mx-auto px-4">
+        {sections.map((section, index) => (
+          <div
+            key={index}
+            className={`mb-20 ${index === sections.length - 1 ? "mb-0" : ""}`}
+          >
+            <div
+              className={`grid lg:grid-cols-2 gap-12 items-center ${
+                section.imagePosition === "left" ? "lg:grid-flow-col-dense" : ""
+              }`}
+            >
+              {/* Text */}
+              <div
+                className={`space-y-6 ${
+                  section.imagePosition === "left" ? "lg:col-start-2" : ""
+                }`}
+              >
+                <div className="space-y-3">
+                  <p className="text-accent font-semibold uppercase tracking-wide text-sm">
+                    {section.subtitle}
                   </p>
+                  <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+                    {section.title}
+                  </h2>
                 </div>
-              </form>
-            </CardContent>
-          </Card>
 
-          {/* Quick Call Option */}
-          <div className="text-center mt-8">
-            <p className="text-muted-foreground mb-4">
-              Prefer to book by phone? Call us directly:
-            </p>
-            <a href="tel:01121487337">
-              <Button variant="outline" size="lg">
-                <Phone className="h-5 w-5 mr-2" />
-                011 2148 737
-              </Button>
-            </a>
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  {section.description}
+                </p>
+
+                <ul className="space-y-3">
+                  {section.features.map((feature, idx) => (
+                    <li key={idx} className="flex items-center space-x-3">
+                      <CheckCircle className="h-5 w-5 text-primary flex-shrink-0" />
+                      <span className="text-muted-foreground">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="pt-4 flex gap-4">
+                  <Button size="lg" className="group">
+                    Book Now
+                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Button>
+                  <a href="tel:0112148737">
+                    <Button variant="outline" size="lg">
+                      <Phone className="mr-2 h-4 w-4" /> 011 2148 737
+                    </Button>
+                  </a>
+                </div>
+              </div>
+
+              {/* Image */}
+              <div
+                className={`${
+                  section.imagePosition === "left"
+                    ? "lg:col-start-1 lg:row-start-1"
+                    : ""
+                }`}
+              >
+                <div className="relative rounded-2xl overflow-hidden shadow-2xl group">
+                  <img
+                    src={section.image}
+                    alt={section.title}
+                    className="w-full h-[500px] object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        ))}
       </div>
     </section>
   );

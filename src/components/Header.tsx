@@ -21,6 +21,9 @@ const Header = () => {
     setIsMenuOpen(false); // Close mobile menu if open
   };
 
+  // Debug menu state
+  console.log('Mobile menu open:', isMenuOpen);
+
   return (
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
@@ -163,15 +166,7 @@ const Header = () => {
             ))}
             
             {/* Mobile Cart */}
-            <a 
-              href="/cart"
-              className="flex items-center space-x-3 text-gray-800 hover:text-emerald-600 hover:bg-white/80 py-3 px-4 rounded-lg transition-all duration-300 font-medium hover:shadow-sm"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              <ShoppingCart className="h-5 w-5" />
-              <span className="text-base">Cart</span>
-            </a>
-            
+    
             {/* Mobile Contact & CTA */}
             <div className="pt-3 border-t border-gray-200/50 mt-3 space-y-3">
               <a 

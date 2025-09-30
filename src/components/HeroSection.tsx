@@ -122,8 +122,7 @@ const HeroSection = () => {
               <div className="flex items-center justify-center space-x-2">
                 <Clock className="h-3 w-3 sm:h-4 sm:w-4 text-blue-300 animate-pulse" />
                 <p className="text-xs sm:text-sm opacity-90 font-medium">
-                  Available 24/7 for emergency testing
-                </p>
+                  Available 24/7 for emergency testing </p>
               </div>
               <div className="flex items-center justify-center space-x-2 pt-2 border-t border-white/20">
                 <Sparkles className="h-3 w-3 sm:h-4 sm:w-4 text-yellow-300 animate-pulse" />

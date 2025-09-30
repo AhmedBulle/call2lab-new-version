@@ -1,8 +1,5 @@
-import { useState } from "react";
-import { Phone, Menu, X, ShoppingCart } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
-const callLogo = "/lovable-uploads/59a4a6d0-22ab-4743-8420-bb135bddd249.png";
+import { useState, useEffect } from "react";
+import { Phone, Menu, X, ShoppingCart, Home, Sparkles } from "lucide-react";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -25,17 +22,60 @@ const Header = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-border shadow-soft">
-      <nav className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link to="/" className="flex items-center">
-            <img
-              src={callLogo}
-              alt="Call2Lab Logo"
-              className="h-12 w-auto"
-            />
-          </Link>
+    <header 
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        isScrolled 
+          ? 'bg-white/95 backdrop-blur-lg border-b border-gray-200/50 shadow-lg py-1' 
+          : 'bg-white/98 backdrop-blur-xl border-b border-gray-100/80 shadow-md py-2'
+      }`}
+    >
+      <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-14 sm:h-16 lg:h-18">
+          
+          {/* Updated Logo */}
+          <a 
+            href="/"
+            className="flex items-center group transition-all duration-300 hover:scale-105"
+          >
+            <div className="flex flex-col items-center">
+              
+              {/* Logo Image at Top */}
+              <div className={`transition-all duration-300 ${
+                isScrolled ? 'mb-0' : 'mb-0.5'
+              }`}>
+                <img 
+                  src="/call.png" 
+                  alt="Call2Lab Logo"
+                  className={`object-contain transition-all duration-300 ${
+                    isScrolled ? 'h-6 w-auto sm:h-7' : 'h-7 w-auto sm:h-8'
+                  }`}
+                />
+              </div>
+
+              {/* Text Content Below Logo */}
+              <div className="text-center">
+                
+                {/* call2lab Text */}
+                <div className={`font-bold tracking-tight transition-all duration-300 ${
+                  isScrolled ? 'text-xs sm:text-sm lg:text-base' : 'text-sm sm:text-base lg:text-lg'
+                }`}>
+                  <span className={`transition-colors duration-300 ${
+                    isScrolled ? 'text-teal-700' : 'text-white'
+                  }`}>call2lab</span>
+                </div>
+                
+                {/* Tagline */}
+                <div className={`font-normal transition-all duration-300 tracking-wide leading-tight ${
+                  isScrolled ? 'text-[10px] hidden sm:block' : 'text-[10px] sm:text-xs'
+                } ${
+                  isScrolled ? 'text-gray-600' : 'text-white/90'
+                }`}>
+                  prioritize your health
+                </div>
+                
+              </div>
+            </div>
+          </a>
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-1 xl:space-x-3">
@@ -60,21 +100,14 @@ const Header = () => {
             ))}
             
             {/* Cart */}
-            <a 
-              href="/cart"
-              className="relative text-gray-800 hover:text-emerald-600 transition-all duration-300 flex items-center space-x-1.5 lg:space-x-2 group py-2.5 lg:py-3 px-3 lg:px-4 xl:px-5 rounded-lg hover:bg-emerald-50/80 hover:shadow-sm"
-            >
-              <ShoppingCart className="h-4 w-4 lg:h-4 lg:w-4 xl:h-5 xl:w-5 transition-all duration-300 group-hover:scale-110" />
-              <span className="font-semibold text-sm xl:text-base">Cart</span>
-              <span className="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-300 group-hover:w-4/5 rounded-full"></span>
-            </a>
+          
           </div>
 
           {/* Right side - Phone & CTA */}
           <div className="flex items-center space-x-2 sm:space-x-3 lg:space-x-4">
             <a 
               href="tel:01121487337" 
-              className="hidden md:flex items-center space-x-2 text-gray-700 hover:text-emerald-600 font-semibold hover:text-emerald-700 transition-all duration-300 group py-2 px-3 rounded-lg hover:bg-gray-50"
+              className="hidden md:flex items-center space-x-2 text-gray-700 hover:text-emerald-600 font-semibold transition-all duration-300 group py-2 px-3 rounded-lg hover:bg-gray-50"
             >
               <Phone className="h-4 w-4 lg:h-5 lg:w-5 transition-all duration-300 group-hover:rotate-12" />
               <span className="text-sm lg:text-base font-medium">

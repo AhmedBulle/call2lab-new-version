@@ -1,5 +1,8 @@
-import { useState, useEffect } from "react";
-import { Phone, Menu, X, ShoppingCart, Home, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { Phone, Menu, X, ShoppingCart } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+const callLogo = "/lovable-uploads/59a4a6d0-22ab-4743-8420-bb135bddd249.png";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -22,60 +25,17 @@ const Header = () => {
   };
 
   return (
-    <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled 
-          ? 'bg-white/95 backdrop-blur-lg border-b border-gray-200/50 shadow-lg py-1' 
-          : 'bg-white/98 backdrop-blur-xl border-b border-gray-100/80 shadow-md py-2'
-      }`}
-    >
-      <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-14 sm:h-16 lg:h-18">
-          
-          {/* Updated Logo */}
-          <a 
-            href="/"
-            className="flex items-center group transition-all duration-300 hover:scale-105"
-          >
-            <div className="flex flex-col items-center">
-              
-              {/* Logo Image at Top */}
-              <div className={`transition-all duration-300 ${
-                isScrolled ? 'mb-0' : 'mb-0.5'
-              }`}>
-                <img 
-                  src="/call.png" 
-                  alt="Call2Lab Logo"
-                  className={`object-contain transition-all duration-300 ${
-                    isScrolled ? 'h-6 w-auto sm:h-7' : 'h-7 w-auto sm:h-8'
-                  }`}
-                />
-              </div>
-
-              {/* Text Content Below Logo */}
-              <div className="text-center">
-                
-                {/* call2lab Text */}
-                <div className={`font-bold tracking-tight transition-all duration-300 ${
-                  isScrolled ? 'text-xs sm:text-sm lg:text-base' : 'text-sm sm:text-base lg:text-lg'
-                }`}>
-                  <span className={`transition-colors duration-300 ${
-                    isScrolled ? 'text-teal-700' : 'text-white'
-                  }`}>call2lab</span>
-                </div>
-                
-                {/* Tagline */}
-                <div className={`font-normal transition-all duration-300 tracking-wide leading-tight ${
-                  isScrolled ? 'text-[10px] hidden sm:block' : 'text-[10px] sm:text-xs'
-                } ${
-                  isScrolled ? 'text-gray-600' : 'text-white/90'
-                }`}>
-                  prioritize your health
-                </div>
-                
-              </div>
-            </div>
-          </a>
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-border shadow-soft">
+      <nav className="container mx-auto px-6 py-4">
+        <div className="flex items-center justify-between">
+          {/* Logo */}
+          <Link to="/" className="flex items-center">
+            <img
+              src={callLogo}
+              alt="Call2Lab Logo"
+              className="h-12 w-auto"
+            />
+          </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-1 xl:space-x-3">

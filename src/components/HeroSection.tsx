@@ -24,26 +24,13 @@ const HeroSection = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/10"></div>
       </div>
 
-      {/* Enhanced Content */}
-      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
-        <div className="max-w-5xl mx-auto text-center text-white">
-          {/* Trust Badge */}
-          <div className="inline-flex items-center space-x-2 bg-white/10 backdrop-blur-sm rounded-full px-3 sm:px-4 py-2 mb-4 sm:mb-6 lg:mb-8 animate-fade-in border border-white/20">
-            <Sparkles className="h-3 w-3 sm:h-4 sm:w-4 text-yellow-300 animate-pulse" />
-            <span className="text-xs sm:text-sm font-semibold tracking-wide uppercase">
-              Trusted by 10,000+ Families
-            </span>
-            <Heart className="h-3 w-3 sm:h-4 sm:w-4 text-red-300 animate-pulse" />
-          </div>
-
-          {/* Enhanced Main Headline - Fully Mobile Responsive */}
-          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-bold mb-3 sm:mb-4 md:mb-6 lg:mb-8 animate-fade-in leading-tight">
-            <span className="block bg-gradient-to-r from-white via-blue-100 to-white bg-clip-text text-transparent">
-              Convenient. Reliable.
-            </span>
-            <span className="block mt-1 sm:mt-2 md:mt-3 text-white drop-shadow-lg">
-              Delivered to You.
-            </span>
+      {/* Content */}
+      <div className="relative z-10 container mx-auto px-6 py-20">
+        <div className="max-w-4xl mx-auto text-center text-white">
+          {/* Main Headline */}
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 animate-fade-in">
+            Convenient. Reliable.
+            <span className="block text-white">Delivered to You.</span>
           </h1>
 
           {/* Enhanced Subtitle - Fully Mobile Responsive */}

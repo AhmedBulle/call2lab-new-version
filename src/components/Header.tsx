@@ -4,7 +4,7 @@ import { Phone, Menu, X, Home, Sparkles, MessageCircle, Send } from "lucide-reac
 // Contact Popup Component
 const WhatsAppChatPopup: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, onClose }) => {
   const [message, setMessage] = useState("");
-  const phoneNumber = "0112148737"; // Your office number
+  const phoneNumber = "0716636869"; // Your office number
   const phoneNumberFormatted = "011 2148 737";
 
   const quickMessages = [

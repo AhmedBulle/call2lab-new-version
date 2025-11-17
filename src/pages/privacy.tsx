@@ -330,7 +330,7 @@ const PrivacyPolicy = () => {
                 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
                   <MapPin className="w-8 h-8 text-white mb-4" />
                   <h4 className="font-semibold text-white mb-2">Address</h4>
-                  <p className="text-indigo-100">Sunny Plaza, Parklands, Nairobi, Kenya</p>
+                  <p className="text-indigo-100">Diamond Plaza, Parklands, Nairobi, Kenya</p>
                 </div>
                 
                 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">

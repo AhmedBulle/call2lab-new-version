@@ -1,3 +1,4 @@
+import "@/i18n"; // ✅ Make sure this line is added at the very top
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -13,6 +14,8 @@ import Cart from "./pages/Cart";
 import Dashboard from "./pages/Dashboard";
 import Layout from "./components/Layout";
 import PrivacyPolicy from "./pages/privacy";
+import TermsOfService from "./pages/TermsOfService";
+import Accessibility from "./pages/Accessibility";
 import OurMission from "./pages/about/OurMission";
 import LeadershipTeam from "./pages/about/LeadershipTeam";
 import Careers from "./pages/about/Careers";
@@ -48,6 +51,8 @@ const App = () => (
             <Route path="/about/research" element={<ResearchInnovation />} />
             <Route path="/about/certifications" element={<QualityCertifications />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
+            <Route path="/terms" element={<TermsOfService />} />
+            <Route path="/accessibility" element={<Accessibility />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Layout>

@@ -1,27 +1,48 @@
 import { Phone, Calendar, CheckCircle, Sparkles, Heart, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroImage from "@/assets/hero-image.jpg";
+import { useTranslation } from "react-i18next";
 
-const HeroSection = () => {
+
+const HeroSection: React.FC = () => {
+  const { t } = useTranslation();
+
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-primary via-blue-600 to-green-600 overflow-hidden pt-16 md:pt-20 lg:pt-24">
-      {/* Background Image with Enhanced Overlay */}
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 md:pt-20 lg:pt-24">
+      {/* Image Carousel Background */}
       <div className="absolute inset-0">
-        <img
-          src={heroImage}
-          alt="Professional medical lab testing at home"
-          className="w-full h-full object-cover object-center"
-        />
+        <div className="carousel-container">
+          <img
+            src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1920&q=80"
+            alt="Professional medical lab testing"
+            className="carousel-image"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=1920&q=80"
+            alt="Healthcare professional collecting samples"
+            className="carousel-image"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1579154204601-01588f351e67?w=1920&q=80"
+            alt="Modern medical laboratory"
+            className="carousel-image"
+          />
+          <img
+            src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=1920&q=80"
+            alt="Home healthcare service"
+            className="carousel-image"
+          />
+        </div>
         {/* Multi-layer gradient overlay for better text readability */}
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-blue-600/90 to-primary/85"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/10"></div>
+        <div className="absolute inset-0 bg-black/50"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/30"></div>
       </div>
 
       {/* Content */}
@@ -122,7 +143,8 @@ const HeroSection = () => {
               <div className="flex items-center justify-center space-x-2">
                 <Clock className="h-3 w-3 sm:h-4 sm:w-4 text-blue-300 animate-pulse" />
                 <p className="text-xs sm:text-sm opacity-90 font-medium">
-                  Available 24/7 for emergency testing </p>
+                  Available 24/7 for emergency testing
+                </p>
               </div>
               <div className="flex items-center justify-center space-x-2 pt-2 border-t border-white/20">
                 <Sparkles className="h-3 w-3 sm:h-4 sm:w-4 text-yellow-300 animate-pulse" />
@@ -146,6 +168,92 @@ const HeroSection = () => {
       <div className="absolute bottom-1/4 left-1/4 w-2 h-2 sm:w-3 sm:h-3 lg:w-5 lg:h-5 bg-green-300/20 rounded-full animate-pulse" style={{ animationDelay: '800ms' }}></div>
 
       <style>{`
+        /* Carousel Styles */
+        .carousel-container {
+          position: relative;
+          width: 100%;
+          height: 100%;
+        }
+
+        .carousel-image {
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: center;
+          opacity: 0;
+          animation: carousel-fade 20s infinite;
+        }
+
+        .carousel-image:nth-child(1) {
+          animation-delay: 0s;
+        }
+
+        .carousel-image:nth-child(2) {
+          animation-delay: 5s;
+        }
+
+        .carousel-image:nth-child(3) {
+          animation-delay: 10s;
+        }
+
+        .carousel-image:nth-child(4) {
+          animation-delay: 15s;
+        }
+
+        @keyframes carousel-fade {
+          0% {
+            opacity: 0;
+            transform: scale(1);
+          }
+          5% {
+            opacity: 1;
+            transform: scale(1);
+          }
+          20% {
+            opacity: 1;
+            transform: scale(1.05);
+          }
+          25% {
+            opacity: 0;
+            transform: scale(1.08);
+          }
+          100% {
+            opacity: 0;
+            transform: scale(1.08);
+          }
+        }
+
+        /* Mobile optimization for carousel */
+        @media (max-width: 768px) {
+          .carousel-image {
+            object-position: center center;
+          }
+          
+          @keyframes carousel-fade {
+            0% {
+              opacity: 0;
+              transform: scale(1);
+            }
+            5% {
+              opacity: 1;
+              transform: scale(1);
+            }
+            20% {
+              opacity: 1;
+              transform: scale(1.03);
+            }
+            25% {
+              opacity: 0;
+              transform: scale(1.05);
+            }
+            100% {
+              opacity: 0;
+              transform: scale(1.05);
+            }
+          }
+        }
+
         @keyframes fade-in {
           from {
             opacity: 0;

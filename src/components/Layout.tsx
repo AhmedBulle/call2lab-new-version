@@ -104,9 +104,17 @@ const Layout = ({ children }: { children: ReactNode }) => {
             {/* Company info */}
             <div className="lg:col-span-1">
               <div className="flex items-center space-x-2 mb-4">
-                <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
-                  <span className="text-primary-foreground font-bold text-sm">C2L</span>
-                </div>
+                <a href="/" className="flex items-center group transition-all duration-300 hover:scale-105">
+            <div className="flex flex-col items-center -space-y-0.5">
+            <div className="transition-all duration-300">
+              <img
+                src="/call.png"
+                alt="Call2Lab Logo"
+                className="object-contain transition-all duration-300 h-6 w-auto sm:h-7"
+              />
+            </div>
+            </div>
+              </a>
                 <span className="text-xl font-bold">Call2Lab</span>
               </div>
               <p className="text-background/70 text-sm mb-6">
@@ -133,7 +141,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
                               rel="noopener noreferrer"
                      className="hover:text-primary transition-colors"
                       >
-                     calltolab@gmail.com
+                     info@call2lab.com
                   </a>
 
                 </div>

@@ -6,7 +6,7 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Enhanced Page Header */}
+      {/* Enhanced Page Header - Updated to match About style */}
       <div className="pt-20 pb-16 bg-gradient-to-br from-emerald-600 via-teal-700 to-cyan-800 relative overflow-hidden">
         {/* Background Animation Elements */}
         <div className="absolute inset-0 opacity-10">
@@ -15,20 +15,19 @@ const Contact = () => {
           <div className="absolute top-40 right-10 w-24 h-24 bg-white rounded-full blur-xl animate-pulse delay-500"></div>
         </div>
         
-        {/* Medical Icons Pattern */}
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='white'%3E%3Cpath d='M20 20h10v10h-10V20zm0-10h10v10h-10V10z'/%3E%3C/g%3E%3C/svg%3E")`,
-            backgroundSize: '80px 80px'
-          }}></div>
+        {/* Floating Elements */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-white/30 rounded-full animate-pulse"></div>
+          <div className="absolute top-3/4 right-1/3 w-1 h-1 bg-white/40 rounded-full animate-pulse delay-1000"></div>
+          <div className="absolute top-1/2 right-1/4 w-3 h-3 bg-white/20 rounded-full animate-pulse delay-500"></div>
         </div>
-        
-        <div className="container mx-auto px-4 sm:px-6 relative z-10">
-          <div className="transform transition-all duration-1000 ease-out animate-in fade-in slide-in-from-bottom-8">
-            <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4 sm:mb-6 tracking-tight">
+
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="max-w-4xl mx-auto text-center">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-tight leading-tight">
               Contact Us
             </h1>
-            <p className="text-lg sm:text-xl md:text-2xl text-white/90 max-w-3xl leading-relaxed">
+            <p className="text-lg sm:text-xl md:text-2xl text-white/90 max-w-3xl mx-auto leading-relaxed">
               Get in touch with our dedicated team for appointments, inquiries, or support. We're here to help you 24/7.
             </p>
           </div>
@@ -178,7 +177,7 @@ const Contact = () => {
                   <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm rounded-lg p-3 shadow-lg">
                     <div className="flex items-center space-x-2">
                       <div className="w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></div>
-                      <span className="text-xs sm:text-sm font-semibold text-slate-700">Sunny Plaza, Parklands</span>
+                      <span className="text-xs sm:text-sm font-semibold text-slate-700">Diamond Plaza, Parklands</span>
                     </div>
                   </div>
                 </div>
@@ -197,8 +196,8 @@ const Contact = () => {
                     <div className="flex-1">
                       <p className="font-semibold text-slate-800 text-sm sm:text-base">Main Office</p>
                       <p className="text-slate-600 text-sm sm:text-base">
-                        Sunny Plaza Building<br />
-                        Wangapala Road, Parklands<br />
+                        Diamond Plaza Building<br />
+                        Mutati Road, Parklands<br />
                         Nairobi, Kenya
                       </p>
                     </div>
@@ -228,7 +227,7 @@ const Contact = () => {
                               rel="noopener noreferrer"
                      className="hover:text-primary transition-colors"
                       >
-                     calltolab@gmail.com
+                     info@call2lab.com
                   </a>
                     </div>
                   </div>

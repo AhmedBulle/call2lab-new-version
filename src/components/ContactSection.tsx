@@ -25,28 +25,28 @@ const ContactSection = () => {
   ];
 
   return (
-    <section className="py-16 bg-primary text-primary-foreground">
+    <section className="py-8 md:py-16 bg-gradient-to-r from-blue-600 to-blue-700 text-white">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+        <div className="text-center mb-8 md:mb-12">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-3 md:mb-4">
             Trusted by Healthcare Providers Nationwide
           </h2>
-          <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto">
+          <p className="text-base md:text-xl text-blue-100 max-w-2xl mx-auto px-4">
             Leading the industry in diagnostic excellence and patient care
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
           {stats.map((stat) => (
-            <Card key={stat.label} className="bg-white/10 border-white/20 text-center">
-              <CardContent className="p-6">
-                <div className="text-4xl md:text-5xl font-bold mb-2 text-white">
+            <Card key={stat.label} className="bg-white/10 border-white/20 backdrop-blur-sm text-center hover:bg-white/15 transition-all duration-300">
+              <CardContent className="p-4 md:p-6">
+                <div className="text-2xl md:text-4xl lg:text-5xl font-bold mb-1 md:mb-2 text-white">
                   {stat.number}
                 </div>
-                <div className="text-lg font-semibold mb-1 text-primary-foreground">
+                <div className="text-sm md:text-lg font-semibold mb-0.5 md:mb-1 text-white">
                   {stat.label}
                 </div>
-                <div className="text-sm text-primary-foreground/70">
+                <div className="text-xs md:text-sm text-blue-100">
                   {stat.description}
                 </div>
               </CardContent>

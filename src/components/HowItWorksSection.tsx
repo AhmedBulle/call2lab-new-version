@@ -40,32 +40,34 @@ const HowItWorksSection = () => {
   ];
 
   return (
-    <section className="relative py-20 overflow-hidden">
-      {/* Background Image with Overlay */}
+    <section className="relative py-10 md:py-16 lg:py-20 overflow-hidden">
+      {/* Background Image with Green Overlay */}
       <div className="absolute inset-0">
         <img 
           src={processBackground} 
           alt="Medical facility background"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/95 via-primary/90 to-primary/95" />
+        <div className="absolute inset-0 bg-gradient-to-b from-emerald-600/95 via-teal-600/90 to-emerald-600/95" />
       </div>
 
       <div className="relative z-10 container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
+        {/* Header Section */}
+        <div className="text-center mb-8 md:mb-12 lg:mb-16">
+          <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-6 text-white">
             How Call2Lab Works
           </h2>
-          <p className="text-xl text-white/90 max-w-3xl mx-auto mb-8">
+          <p className="text-sm md:text-lg lg:text-xl text-white/90 max-w-3xl mx-auto mb-4 md:mb-8 px-4">
             Our streamlined process makes getting the medical testing you need simple, fast, and convenient
           </p>
-          <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90">
-            <Phone className="mr-2 h-5 w-5" />
+          <Button size="default" className="md:text-base bg-white text-emerald-600 hover:bg-white/90 shadow-lg">
+            <Phone className="mr-2 h-4 w-4 md:h-5 md:w-5" />
             Call Now: +254112148737
           </Button>
         </div>
 
-        <div className="grid lg:grid-cols-4 gap-8">
+        {/* Steps Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
           {steps.map((step, index) => {
             const IconComponent = step.icon;
             return (
@@ -73,7 +75,7 @@ const HowItWorksSection = () => {
                 <Card className="text-center relative overflow-hidden bg-white/95 backdrop-blur-sm border-0 shadow-xl hover:shadow-2xl transition-all duration-300 group hover:scale-105">
                   <CardContent className="p-0">
                     {/* Step Image */}
-                    <div className="relative h-48 overflow-hidden">
+                    <div className="relative h-32 md:h-40 lg:h-48 overflow-hidden">
                       <img 
                         src={step.image}
                         alt={step.title}
@@ -82,29 +84,29 @@ const HowItWorksSection = () => {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
                       
                       {/* Step Number Badge */}
-                      <div className="absolute top-4 right-4 w-12 h-12 bg-accent rounded-full flex items-center justify-center shadow-lg">
-                        <span className="text-lg font-bold text-white">{step.step}</span>
+                      <div className="absolute top-3 right-3 w-10 h-10 md:w-12 md:h-12 bg-emerald-600 rounded-full flex items-center justify-center shadow-lg">
+                        <span className="text-base md:text-lg font-bold text-white">{step.step}</span>
                       </div>
                     </div>
                     
-                    <div className="p-6">
+                    <div className="p-4 md:p-5 lg:p-6">
                       {/* Icon */}
-                      <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors">
-                        <IconComponent className="h-8 w-8 text-primary" />
+                      <div className="w-12 h-12 md:w-16 md:h-16 bg-emerald-600/10 rounded-full flex items-center justify-center mx-auto mb-3 md:mb-4 group-hover:bg-emerald-600/20 transition-colors">
+                        <IconComponent className="h-6 w-6 md:h-8 md:w-8 text-emerald-600" />
                       </div>
                       
                       {/* Content */}
-                      <h3 className="text-xl font-bold mb-3 text-foreground">{step.title}</h3>
-                      <p className="text-muted-foreground leading-relaxed">{step.description}</p>
+                      <h3 className="text-base md:text-lg lg:text-xl font-bold mb-2 md:mb-3 text-foreground">{step.title}</h3>
+                      <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">{step.description}</p>
                     </div>
                   </CardContent>
                 </Card>
                 
-                {/* Connector Arrow (hidden on last item) */}
+                {/* Connector Arrow (hidden on mobile and last item) */}
                 {index < steps.length - 1 && (
                   <div className="hidden lg:flex absolute top-1/2 -right-4 transform -translate-y-1/2 z-20">
                     <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-lg">
-                      <ArrowRight className="h-4 w-4 text-primary" />
+                      <ArrowRight className="h-4 w-4 text-emerald-600" />
                     </div>
                   </div>
                 )}
@@ -114,22 +116,23 @@ const HowItWorksSection = () => {
         </div>
 
         {/* Call to Action */}
-        <div className="text-center mt-16">
-          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 max-w-2xl mx-auto">
-            <h3 className="text-2xl font-bold text-white mb-4">
+        <div className="text-center mt-8 md:mt-12 lg:mt-16">
+          <div className="bg-white/10 backdrop-blur-sm rounded-xl md:rounded-2xl p-6 md:p-8 max-w-2xl mx-auto">
+            <h3 className="text-xl md:text-2xl font-bold text-white mb-3 md:mb-4">
               Ready to Get Started?
             </h3>
-            <p className="text-white/90 mb-6">
+            <p className="text-sm md:text-base text-white/90 mb-4 md:mb-6">
               Join thousands of satisfied patients who trust Call2Lab for their medical testing needs
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" variant="secondary" className="bg-white text-primary hover:bg-white/90">
+            <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
+              <Button size="default" className="bg-white text-emerald-600 hover:bg-white/90 w-full sm:w-auto">
                 Book Online Now
               </Button>
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-primary">
+                           <Button size="default" variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-emerald-600 bg-transparent w-full sm:w-auto">
                 <Phone className="mr-2 h-4 w-4" />
-                Call +254112148737
+                <span>Call +254112148737</span>
               </Button>
+
             </div>
           </div>
         </div>

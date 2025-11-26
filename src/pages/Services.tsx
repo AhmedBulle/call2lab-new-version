@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 const Services = () => {
   const services = [
     {
-      image: "https://images.unsplash.com/photo-1579952363873-27d3bfad9c0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
       title: "Blood Tests",
       description: "Comprehensive blood analysis including CBC, lipid panels, glucose testing, and specialized biomarkers",
       features: ["Complete Blood Count", "Lipid Profile", "Glucose Testing", "Thyroid Function"],
@@ -20,11 +20,11 @@ const Services = () => {
       price: "Starting from $25"
     },
     {
-      image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      title: "Diagnostic Imaging",
-      description: "Advanced imaging services including X-rays, ultrasounds, and ECG testing",
-      features: ["Digital X-Ray", "Ultrasound Scans", "ECG Testing", "Mobile Equipment"],
-      price: "Starting from $85"
+     image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+title: "Diagnostic Imaging",
+description: "Advanced imaging services including X-rays, ultrasounds, and ECG testing",
+features: ["Digital X-Ray", "Ultrasound Scans", "ECG Testing", "Mobile Equipment"],
+price: "Starting from $85"
     },
     {
       image: "https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
@@ -122,41 +122,41 @@ const Services = () => {
             </div>
 
             {/* Services Grid */}
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 mb-20">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10 mb-20">
               {services.map((service, index) => (
                 <Card key={index} className="group hover:shadow-2xl transition-all duration-300 border-0 overflow-hidden bg-white">
                   <div className="relative">
                     <img
                       src={service.image}
                       alt={service.title}
-                      className="w-full h-64 lg:h-72 object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-48 sm:h-56 md:h-64 lg:h-72 object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                     <div className="absolute bottom-4 left-4 right-4">
-                      <div className="bg-emerald-600 text-white px-3 py-1 rounded-full text-sm font-medium inline-block">
+                      <div className="bg-emerald-600 text-white px-3 py-1 rounded-full text-xs sm:text-sm font-medium inline-block">
                         {service.price}
                       </div>
                     </div>
                   </div>
                   
-                  <CardContent className="p-6 lg:p-8">
-                    <h3 className="text-xl lg:text-2xl font-bold mb-4 text-gray-900 group-hover:text-emerald-600 transition-colors">
+                  <CardContent className="p-4 sm:p-6 lg:p-8">
+                    <h3 className="text-lg sm:text-xl lg:text-2xl font-bold mb-3 sm:mb-4 text-gray-900 group-hover:text-emerald-600 transition-colors">
                       {service.title}
                     </h3>
-                    <p className="text-gray-600 mb-6 leading-relaxed">
+                    <p className="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 leading-relaxed">
                       {service.description}
                     </p>
                     
-                    <div className="space-y-2 mb-6">
+                    <div className="space-y-2 mb-4 sm:mb-6">
                       {service.features.map((feature, idx) => (
-                        <div key={idx} className="flex items-center text-sm text-gray-500">
-                          <div className="w-2 h-2 bg-emerald-500 rounded-full mr-3"></div>
+                        <div key={idx} className="flex items-center text-xs sm:text-sm text-gray-500">
+                          <div className="w-2 h-2 bg-emerald-500 rounded-full mr-3 flex-shrink-0"></div>
                           {feature}
                         </div>
                       ))}
                     </div>
                     
-                    <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl">
+                    <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 sm:py-3 rounded-xl text-sm sm:text-base">
                       Book Now
                     </Button>
                   </CardContent>
@@ -166,33 +166,33 @@ const Services = () => {
 
             {/* How It Works Section */}
             <div className="mb-20 lg:mb-32">
-              <div className="text-center mb-16">
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 text-gray-900">
+              <div className="text-center mb-12 sm:mb-16">
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 text-gray-900">
                   How It Works
                 </h2>
-                <p className="text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                <p className="text-base sm:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
                   Simple, convenient, and professional healthcare services in three easy steps
                 </p>
               </div>
 
-              <div className="grid lg:grid-cols-3 gap-8 lg:gap-12">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-12">
                 {processSteps.map((step, index) => (
                   <div key={index} className="text-center group">
-                    <div className="relative mb-8">
+                    <div className="relative mb-6 sm:mb-8">
                       <img
                         src={step.image}
                         alt={step.title}
-                        className="w-full h-64 lg:h-80 object-cover rounded-2xl shadow-lg group-hover:shadow-2xl transition-all duration-300"
+                        className="w-full h-48 sm:h-56 md:h-64 lg:h-80 object-cover rounded-2xl shadow-lg group-hover:shadow-2xl transition-all duration-300"
                       />
-                      <div className="absolute -top-4 -left-4 bg-emerald-600 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold shadow-lg">
+                      <div className="absolute -top-4 -left-4 bg-emerald-600 text-white w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center text-xl sm:text-2xl font-bold shadow-lg">
                         {step.step}
                       </div>
                     </div>
                     
-                    <h3 className="text-2xl lg:text-3xl font-bold mb-4 text-gray-900">
+                    <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-3 sm:mb-4 text-gray-900">
                       {step.title}
                     </h3>
-                    <p className="text-gray-600 leading-relaxed">
+                    <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
                       {step.description}
                     </p>
                   </div>
@@ -205,35 +205,35 @@ const Services = () => {
               <img
                 src="https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
                 alt="East Africa coverage"
-                className="w-full h-80 lg:h-96 object-cover rounded-2xl"
+                className="w-full h-64 sm:h-80 lg:h-96 object-cover rounded-2xl"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-emerald-900/90 to-teal-900/90 rounded-2xl"></div>
               
-              <div className="absolute inset-0 flex items-center justify-center p-6 lg:p-12">
+              <div className="absolute inset-0 flex items-center justify-center p-4 sm:p-6 lg:p-12">
                 <div className="text-center text-white max-w-4xl">
-                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-6">
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4 sm:mb-6">
                     Serving East Africa
                   </h3>
-                  <p className="text-lg lg:text-xl text-white/90 mb-8 leading-relaxed">
+                  <p className="text-base sm:text-lg lg:text-xl text-white/90 mb-6 sm:mb-8 leading-relaxed">
                     With strategic locations across Somalia and East Africa, backed by 14+ years of Hajaara Group excellence, we bring world-class healthcare services to your doorstep.
                   </p>
                   
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
                     <div className="text-center">
-                      <div className="text-2xl lg:text-3xl font-bold text-white mb-2">10+</div>
-                      <div className="text-white/80 text-sm lg:text-base">Cities Covered</div>
+                      <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-1 sm:mb-2">10+</div>
+                      <div className="text-white/80 text-xs sm:text-sm lg:text-base">Cities Covered</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-2xl lg:text-3xl font-bold text-white mb-2">50K+</div>
-                      <div className="text-white/80 text-sm lg:text-base">Tests Completed</div>
+                      <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-1 sm:mb-2">50K+</div>
+                      <div className="text-white/80 text-xs sm:text-sm lg:text-base">Tests Completed</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-2xl lg:text-3xl font-bold text-white mb-2">99.9%</div>
-                      <div className="text-white/80 text-sm lg:text-base">Accuracy Rate</div>
+                      <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-1 sm:mb-2">99.9%</div>
+                      <div className="text-white/80 text-xs sm:text-sm lg:text-base">Accuracy Rate</div>
                     </div>
                     <div className="text-center">
-                      <div className="text-2xl lg:text-3xl font-bold text-white mb-2">24/7</div>
-                      <div className="text-white/80 text-sm lg:text-base">Support</div>
+                      <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-1 sm:mb-2">24/7</div>
+                      <div className="text-white/80 text-xs sm:text-sm lg:text-base">Support</div>
                     </div>
                   </div>
                 </div>
@@ -255,19 +255,19 @@ const Services = () => {
         
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 text-gray-900">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6 text-gray-900">
               Ready to Book Your Test?
             </h2>
-            <p className="text-lg lg:text-xl text-gray-600 mb-8 lg:mb-12 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg lg:text-xl text-gray-600 mb-8 lg:mb-12 max-w-3xl mx-auto leading-relaxed">
               Experience the convenience of professional medical testing at your preferred location. 
               Our certified technicians bring lab-quality results directly to you.
             </p>
             
-            <div className="flex flex-col sm:flex-row gap-4 lg:gap-6 justify-center items-center mb-12 lg:mb-16">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 lg:gap-6 justify-center items-center mb-12 lg:mb-16">
               <Button 
                 size="lg" 
                 asChild 
-                className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white px-8 lg:px-12 py-4 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+                className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white px-6 sm:px-8 lg:px-12 py-3 sm:py-4 text-base sm:text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
               >
                 <Link to="/booking">
                   Book Test Now
@@ -278,7 +278,7 @@ const Services = () => {
                 variant="outline" 
                 size="lg" 
                 asChild
-                className="w-full sm:w-auto border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-600 hover:text-white px-8 lg:px-12 py-4 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
+                className="w-full sm:w-auto border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-600 hover:text-white px-6 sm:px-8 lg:px-12 py-3 sm:py-4 text-base sm:text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300"
               >
                 <Link to="/contact">
                   Contact Us
@@ -287,19 +287,19 @@ const Services = () => {
             </div>
 
             {/* Trust Indicators */}
-            <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 lg:p-8 shadow-xl border border-emerald-100">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8">
+            <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-4 sm:p-6 lg:p-8 shadow-xl border border-emerald-100">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
                 <div className="text-center">
-                  <div className="text-2xl lg:text-3xl font-bold text-emerald-600 mb-2">Certified</div>
-                  <div className="text-gray-600">Professional Staff</div>
+                  <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-emerald-600 mb-1 sm:mb-2">Certified</div>
+                  <div className="text-sm sm:text-base text-gray-600">Professional Staff</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-2xl lg:text-3xl font-bold text-emerald-600 mb-2">Secure</div>
-                  <div className="text-gray-600">Data Protection</div>
+                  <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-emerald-600 mb-1 sm:mb-2">Secure</div>
+                  <div className="text-sm sm:text-base text-gray-600">Data Protection</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-2xl lg:text-3xl font-bold text-emerald-600 mb-2">Reliable</div>
-                  <div className="text-gray-600">Same-Day Service</div>
+                  <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-emerald-600 mb-1 sm:mb-2">Reliable</div>
+                  <div className="text-sm sm:text-base text-gray-600">Same-Day Service</div>
                 </div>
               </div>
             </div>

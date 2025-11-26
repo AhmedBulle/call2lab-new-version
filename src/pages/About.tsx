@@ -16,10 +16,12 @@ const About = () => {
       title: "Expert Team",
       description: "Dedicated healthcare professionals committed to providing excellent service",
     },
-    {
-      image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+    
+     {
+      image: "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
       title: "Quick Results",
       description: "Fast and accurate test results delivered securely to your account",
+  
     },
     {
       image: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
@@ -149,20 +151,20 @@ const About = () => {
                   </div>
                 </div>
 
-                <div className="relative group">
-                  <img
-                    src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                    alt="Healthcare vision"
-                    className="w-full h-64 lg:h-80 object-cover rounded-2xl"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-teal-900/80 to-transparent rounded-2xl"></div>
-                  <div className="absolute bottom-0 left-0 right-0 p-6 lg:p-8 text-white">
-                    <h3 className="text-2xl lg:text-3xl font-bold mb-4">Our Vision</h3>
-                    <p className="text-white/90 leading-relaxed">
-                      To become the leading healthcare service provider in East Africa, connecting global healthcare standards with local accessibility while fostering sustainable partnerships that benefit communities and preserve our environment.
-                    </p>
-                  </div>
-                </div>
+               <div className="relative group">
+  <img
+    src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    alt="Healthcare vision"
+    className="w-full h-64 lg:h-80 object-cover rounded-2xl"
+  />
+  <div className="absolute inset-0 bg-gradient-to-t from-teal-900/80 to-transparent rounded-2xl"></div>
+  <div className="absolute bottom-0 left-0 right-0 p-6 lg:p-8 text-white">
+    <h3 className="text-2xl lg:text-3xl font-bold mb-4">Our Vision</h3>
+    <p className="text-white/90 leading-relaxed">
+      To become the leading healthcare service provider in East Africa, connecting global healthcare standards with local accessibility while fostering sustainable partnerships that benefit communities and preserve our environment.
+    </p>
+  </div>
+</div>
               </div>
             </div>
 
@@ -215,12 +217,12 @@ const About = () => {
                     Leveraging our established network across Somalia and East Africa, we partner with leading hospitals and medical facilities in the UK, Turkey, and Germany to provide comprehensive referral services for specialized treatments and procedures.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                    <Button asChild size="lg" className="bg-white text-emerald-700 hover:bg-gray-100 font-semibold">
-                      <Link to="/contact">Learn More About Our Partners</Link>
-                    </Button>
-                    <Button variant="outline" asChild size="lg" className="border-white text-white hover:bg-white hover:text-emerald-700 font-semibold">
-                      <Link to="/services">Explore Our Services</Link>
-                    </Button>
+                   <Button asChild size="lg" className="bg-emerald-600 border-white text-white hover:bg-white hover:text-emerald-700 font-semibold">
+  <Link to="/contact">Learn More About Our Partners</Link>
+</Button>
+                  <Button variant="outline" asChild size="lg" className="bg-emerald-600 border-white text-white hover:bg-white hover:text-emerald-700 font-semibold">
+  <Link to="/services">Explore Our Services</Link>
+</Button>
                   </div>
                 </div>
               </div>

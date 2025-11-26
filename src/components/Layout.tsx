@@ -2,58 +2,9 @@
 import { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Header from "./Header";
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { Phone, Mail, MapPin, Facebook, Twitter, Linkedin, Instagram } from "lucide-react";
 
 const Layout = ({ children }: { children: ReactNode }) => {
-  const footerSections = [
-    {
-      title: "Laboratory Services",
-      links: [
-        { name: "Clinical Chemistry", path: "/services/clinical-chemistry" },
-        { name: "Hematology", path: "/services/hematology" },
-        { name: "Microbiology", path: "/services/microbiology" },
-        { name: "Molecular Diagnostics", path: "/services/molecular-diagnostics" },
-        { name: "Immunology", path: "/services/immunology" },
-        { name: "Pathology", path: "/services/pathology" },
-      ],
-    },
-    {
-      title: "Patient Resources",
-      links: [
-        { name: "Test Directory", path: "/patients/test-directory" },
-        { name: "Patient Portal", path: "/patients/portal" },
-        { name: "Billing & Insurance", path: "/patients/billing" },
-        { name: "Locations", path: "/patients/locations" },
-        { name: "Appointment Scheduling", path: "/patients/appointments" },
-        { name: "Results Delivery", path: "/patients/results" },
-      ],
-    },
-    {
-      title: "Healthcare Providers",
-      links: [
-        { name: "Test Catalog", path: "/providers/test-catalog" },
-        { name: "Clinical Consultation", path: "/providers/consultation" },
-        { name: "Reference Materials", path: "/providers/references" },
-        { name: "Education Programs", path: "/providers/education" },
-        { name: "Quality Assurance", path: "/providers/quality" },
-        { name: "Technical Support", path: "/providers/support" },
-      ],
-    },
-    {
-      title: "About Call2Lab",
-      links: [
-        { name: "Our Mission", path: "/about/mission" },
-        { name: "Leadership Team", path: "/about/team" },
-        { name: "Careers", path: "/about/careers" },
-        { name: "News & Updates", path: "/about/news" },
-        { name: "Research & Innovation", path: "/about/research" },
-        { name: "Quality Certifications", path: "/about/certifications" },
-      ],
-    },
-  ];
-
   const socialLinks = [
     {
       name: "Facebook",
@@ -96,125 +47,115 @@ const Layout = ({ children }: { children: ReactNode }) => {
       <Header />
       <main className="flex-grow">{children}</main>
 
-      {/* New Footer */}
-      <footer className="bg-foreground text-background">
+      {/* Simple Footer */}
+      <footer className="bg-slate-900 text-white">
         <div className="container mx-auto px-4 py-12">
           {/* Main footer content */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-8">
-            {/* Company info */}
-            <div className="lg:col-span-1">
-              <div className="flex items-center space-x-2 mb-4">
-                <a href="/" className="flex items-center group transition-all duration-300 hover:scale-105">
-            <div className="flex flex-col items-center -space-y-0.5">
-            <div className="transition-all duration-300">
-              <img
-                src="/call.png"
-                alt="Call2Lab Logo"
-                className="object-contain transition-all duration-300 h-6 w-auto sm:h-7"
-              />
-            </div>
-            </div>
-              </a>
-                <span className="text-xl font-bold">Call2Lab</span>
-              </div>
-              <p className="text-background/70 text-sm mb-6">
-                Leading provider of comprehensive laboratory testing services with a
-                commitment to accuracy, speed, and patient care.
-              </p>
+          <div className="grid md:grid-cols-2 gap-12 mb-8">
+            {/* About Call2Lab Section */}
+         <div>
+  <div className="flex flex-col items-center sm:items-start mb-4 space-y-3">
+    <a href="/" className="flex items-center group transition-all duration-300 hover:scale-105">
+      <div className="flex flex-col items-center">
+        <img
+          src="/call.png"
+          alt="Call2Lab Logo"
+          className="object-contain transition-all duration-300 h-12 w-auto sm:h-14 md:h-16"
+        />
+      </div>
+    </a>
+    <span className="text-2xl sm:text-xl font-bold text-center sm:text-left">Call2Lab</span>
+  </div>
+  <p className="text-gray-300 text-sm mb-6 leading-relaxed text-center sm:text-left">
+    Leading provider of comprehensive laboratory testing services with a
+    commitment to accuracy, speed, and patient care.
+  </p>
+
 
               {/* Contact info */}
               <div className="space-y-3">
-                <div className="flex items-center space-x-2 text-sm">
-                  <Phone className="h-4 w-4 text-primary" />
+                <div className="flex items-center space-x-3 text-sm">
+                  <div className="bg-emerald-600/20 p-2 rounded-lg">
+                    <Phone className="h-4 w-4 text-emerald-400" />
+                  </div>
                   <a 
                     href="tel:+254112148737" 
-                    className="hover:text-primary transition-colors"
+                    className="hover:text-emerald-400 transition-colors"
                   >
                     +254 112 148737
                   </a>
                 </div>
-                <div className="flex items-center space-x-2 text-sm">
-                  <Mail className="h-4 w-4 text-primary" />
-                <a
-                     href="https://mail.google.com/mail/?view=cm&fs=1&to=calltolab@gmail.com"
-                      target="_blank"
-                              rel="noopener noreferrer"
-                     className="hover:text-primary transition-colors"
-                      >
-                     info@call2lab.com
-                  </a>
-
+                <div className="flex items-center space-x-3 text-sm">
+                  <div className="bg-emerald-600/20 p-2 rounded-lg">
+                    <Mail className="h-4 w-4 text-emerald-400" />
+                  </div>
+                  <a
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=info@call2lab.com"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="hover:text-emerald-400 transition-colors"
+>
+  info@call2lab.com
+</a>
                 </div>
-                <div className="flex items-center space-x-2 text-sm">
-                  <MapPin className="h-4 w-4 text-primary" />
-                  <span>Nationwide Network</span>
-                </div>
-              </div>
-
-              {/* Social Media Links */}
-              <div className="mt-6">
-                <p className="text-sm font-medium mb-3 text-background">Follow Us</p>
-                <div className="flex space-x-3">
-                  {socialLinks.map((social) => {
-                    const IconComponent = social.icon;
-                    return (
-                      <a
-                        key={social.name}
-                        href={social.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group"
-                        aria-label={social.label}
-                      >
-                        <div className="w-10 h-10 bg-background/10 hover:bg-primary rounded-full flex items-center justify-center transition-all duration-300 group-hover:scale-110">
-                          <IconComponent className="h-4 w-4 text-background/70 group-hover:text-primary-foreground transition-colors" />
-                        </div>
-                      </a>
-                    );
-                  })}
+                <div className="flex items-center space-x-3 text-sm">
+                  <div className="bg-emerald-600/20 p-2 rounded-lg">
+                    <MapPin className="h-4 w-4 text-emerald-400" />
+                  </div>
+                  <span className="text-gray-300">Nationwide Network</span>
                 </div>
               </div>
             </div>
 
-            {/* Footer sections */}
-            {footerSections.map((section) => (
-              <div key={section.title}>
-                <h3 className="font-semibold mb-4 text-background">{section.title}</h3>
-                <ul className="space-y-2">
-                  {section.links.map((link) => (
-                    <li key={link.name}>
-                      <Link 
-                        to={link.path}
-                        className="text-background/70 hover:text-background text-sm transition-all duration-200 hover:translate-x-1 inline-block"
-                      >
-                        {link.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+            {/* Social Media Section */}
+            <div>
+              <h3 className="font-semibold mb-4 text-lg">Connect With Us</h3>
+              <p className="text-gray-300 text-sm mb-6">
+                Stay updated with our latest news and health tips
+              </p>
+              <div className="flex flex-wrap gap-3">
+                {socialLinks.map((social) => {
+                  const IconComponent = social.icon;
+                  return (
+                    <a
+                      key={social.name}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group"
+                      aria-label={social.label}
+                    >
+                      <div className="w-12 h-12 bg-slate-800 hover:bg-emerald-600 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg">
+                        <IconComponent className="h-5 w-5 text-gray-300 group-hover:text-white transition-colors" />
+                      </div>
+                    </a>
+                  );
+                })}
               </div>
-            ))}
+            </div>
           </div>
 
-          <Separator className="my-8 bg-background/20" />
+          {/* Divider */}
+          <div className="border-t border-slate-700 my-8"></div>
 
           {/* Bottom footer */}
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <div className="text-sm text-background/70 text-center md:text-left">
-              © {new Date().getFullYear()} Call2Lab. All rights reserved. 
-              <span className="mx-2">|</span>
-              <Link to="/privacy" className="hover:text-background transition-colors">Privacy Policy</Link>
-              <span className="mx-2">|</span>
-              <Link to="/terms" className="hover:text-background transition-colors">Terms of Service</Link>
-              <span className="mx-2">|</span>
-              <Link to="/accessibility" className="hover:text-background transition-colors">Accessibility</Link>
+          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 text-sm text-gray-400">
+            <div className="text-center md:text-left">
+              © {new Date().getFullYear()} Call2Lab. All rights reserved.
             </div>
-
-            {/* Additional contact info for mobile */}
-            <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4 text-sm text-background/70">
-              <span>Part of Hajaara Group</span>
-              <span className="hidden sm:inline">•</span>
-              <span>Serving East Africa Since 2010</span>
+            
+            <div className="flex flex-wrap justify-center gap-4">
+              <Link to="/privacy" className="hover:text-emerald-400 transition-colors">
+                Privacy Policy
+              </Link>
+              <span>•</span>
+              <Link to="/terms" className="hover:text-emerald-400 transition-colors">
+                Terms of Service
+              </Link>
+              <span>•</span>
+              <Link to="/accessibility" className="hover:text-emerald-400 transition-colors">
+                Accessibility
+              </Link>
             </div>
           </div>
         </div>
